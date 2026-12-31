@@ -415,7 +415,9 @@
           get("p3", "I will cheer for you"),
         ],
         photos: [pic("a"), pic("b")].filter(Boolean),
-        end: ["Happy 2027.", "With love."],
+        // end: ["Happy 2027.", "With love."],
+        end: ["Congratulations!🎉", "Your friendship subscription has been automatically renewed for 2027! No refunds. No cancellations. No customer service.","You're stuck with me forever!❤️"],
+
       };
       const S = [
         () =>
@@ -442,7 +444,7 @@
             .join("") +
           `</div>`,
         () =>
-          `<div class="dawn"></div><h2 style="position:relative">${C.end[0]}<em>${C.end[1]}</em></h2>`,
+          `<div class="dawn"></div><h2 style="position:relative"><em>${C.end[0]}</em></h2><p>${C.end[1]}</p><p>${C.end[2]}</p>`,
       ];
       if (!C.photos.length) S.splice(6, 1);
       let n = 0;
