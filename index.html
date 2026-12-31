@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Happy New Year 2027</title>
+    <meta
+      name="claude:search"
+      content="A tap-through New Year 2027 greeting with a sky lantern, a letter, fireworks, promises, a toast and photo frames on a twilight blue sky."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&family=Instrument+Serif:ital@1&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+      }
+      body {
+        background:
+          radial-gradient(90% 45% at 50% 75%, #8d7bd8 0, transparent 70%),
+          linear-gradient(#14205e, #3346a8);
+        color: #fff;
+        font:
+          400 17px/1.6 Figtree,
+          sans-serif;
+        text-align: center;
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      main {
+        position: relative;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        padding: 24px;
+        box-sizing: border-box;
+        animation: in 0.9s;
+      }
+      h1,
+      h2 {
+        margin: 0;
+        line-height: 1.15;
+        font-size: clamp(30px, 8vw, 56px);
+      }
+      em {
+        display: block;
+        font-family: "Instrument Serif", serif;
+        color: #ffd58a;
+        font-size: 1.15em;
+        font-weight: 400;
+      }
+      p {
+        margin: 0;
+        max-width: 34ch;
+      }
+      button {
+        position: fixed;
+        bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+        left: 50%;
+        transform: translateX(-50%);
+        border: 0;
+        border-radius: 40px;
+        padding: 12px 28px;
+        background: #ffd58a;
+        color: #1b225c;
+        font:
+          700 16px Figtree,
+          sans-serif;
+        cursor: pointer;
+      }
+      .big {
+        font-size: 90px;
+        animation: float 3s ease-in-out infinite;
+      }
+      .lantern {
+        width: 110px;
+        height: 140px;
+        border-radius: 45% 45% 18% 18%;
+        background: linear-gradient(#ffe9b0, #ff9d3c);
+        box-shadow: 0 0 60px #ffb04a;
+        animation: float 3s ease-in-out infinite;
+      }
+      .card {
+        background: #fffaf0;
+        color: #27306b;
+        padding: 12px 20px;
+        border-radius: 6px;
+        width: min(280px, 80vw);
+        animation: in 0.8s both;
+      }
+      .photos {
+        display: flex;
+        gap: 12px;
+      }
+      .pol {
+        background: #fff;
+        color: #27306b;
+        padding: 8px 8px 4px;
+        width: min(150px, 38vw);
+        rotate: -5deg;
+        box-shadow: 0 8px 24px #0006;
+      }
+      .pol + .pol {
+        rotate: 5deg;
+      }
+      .pol div {
+        aspect-ratio: 3/4;
+        background: #c9cdea center/cover;
+        display: grid;
+        place-items: center;
+        font-size: 40px;
+      }
+      .dawn {
+        position: fixed;
+        inset: auto 0 0;
+        height: 55%;
+        background: radial-gradient(60% 80% at 50% 100%, #ffc590, transparent);
+        animation: in 3s;
+      }
+      @keyframes in {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+      }
+      @keyframes float {
+        50% {
+          transform: translateY(-16px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+        }
+      }
+      #make {
+        top: 12px;
+        right: 12px;
+        bottom: auto;
+        left: auto;
+        transform: none;
+        padding: 6px 14px;
+        font-size: 14px;
+      }
+      form {
+        position: fixed;
+        inset: 0;
+        overflow: auto;
+        background: #14205e;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        cursor: auto;
+      }
+      form[hidden],
+      form [hidden] {
+        display: none !important;
+      }
+      fieldset {
+        border: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      fieldset > * {
+        box-sizing: border-box;
+        width: 100%;
+        font: inherit;
+        padding: 10px;
+        border-radius: 8px;
+        border: 0;
+      }
+      form > * {
+        width: 100%;
+        max-width: 420px;
+        margin: 0 auto;
+        box-sizing: border-box;
+        flex: none;
+        font: inherit;
+        padding: 10px;
+        border-radius: 8px;
+        border: 0;
+      }
+      form button {
+        position: static;
+        transform: none;
+      }
+      form {
+        background:
+          radial-gradient(circle at 15% 20%, #ff9ec4aa, transparent 35%),
+          radial-gradient(circle at 85% 80%, #ffd58aaa, transparent 40%),
+          linear-gradient(160deg, #2a2f7a, #7a5bc0);
+        align-items: center;
+        justify-content: safe center;
+        animation: fade 0.3s;
+      }
+      form > .deco {
+        position: fixed;
+        width: auto;
+        margin: 0;
+        padding: 0;
+        font-size: 28px;
+        pointer-events: none;
+        animation: float 4s ease-in-out infinite;
+      }
+      form > .box {
+        position: relative;
+        width: 100%;
+        max-width: 380px;
+        margin: auto;
+        padding: 22px;
+        border-radius: 28px;
+        background: #fff7fb;
+        color: #3a2b6b;
+        border: 3px dashed #ff9ec4;
+        box-shadow: 0 18px 50px #0005;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        animation: pop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+      }
+      form > .box.out {
+        animation: bye 0.25s forwards;
+      }
+      #ico {
+        font-size: 52px;
+        line-height: 1.2;
+      }
+      #step {
+        font-size: 22px;
+      }
+      #dots {
+        letter-spacing: 6px;
+        color: #ff6fa5;
+      }
+      .box fieldset {
+        margin: 0;
+      }
+      .box fieldset > * {
+        border: 2px solid #ffc6dc !important;
+        background: #fff;
+        color: #3a2b6b;
+      }
+      .box button {
+        width: 100%;
+        border: 0;
+        border-radius: 40px;
+        padding: 12px;
+        font:
+          700 16px Figtree,
+          sans-serif;
+        background: #ff6fa5;
+        color: #2b1040;
+      }
+      .box button#back,
+      .box button#close {
+        background: #ece6ff;
+      }
+      .box button:focus-visible,
+      .box input:focus,
+      .box textarea:focus {
+        outline: 3px solid #6a4fd0;
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+        }
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: translateY(60px) scale(0.7);
+        }
+      }
+      @keyframes bye {
+        to {
+          opacity: 0;
+          transform: translateY(-50px) scale(0.8);
+        }
+      }
+      main {
+        overflow: auto;
+        justify-content: safe center;
+        padding: 56px 20px 100px;
+        overflow-wrap: anywhere;
+      }
+      main > * {
+        flex-shrink: 0;
+      }
+      main h1 {
+        font-size: clamp(44px, min(13vw, 14vh), 120px);
+      }
+      main h2 {
+        font-size: clamp(36px, min(10vw, 11vh), 88px);
+      }
+      main p {
+        font-size: clamp(20px, min(5.5vw, 4vh), 32px);
+        max-width: 30ch;
+      }
+      main .card {
+        font-size: clamp(18px, 4.8vw, 26px);
+        width: min(460px, 86vw);
+        box-sizing: border-box;
+      }
+      main .big {
+        font-size: clamp(90px, 28vw, 180px);
+        line-height: 1.2;
+      }
+      main .pol {
+        font-size: clamp(18px, 4.5vw, 24px);
+        width: min(220px, 40vw);
+      }
+      #next {
+        font-size: 22px;
+        padding: 18px 52px;
+        min-width: 200px;
+      }
+      main {
+        padding-bottom: 120px;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas></canvas>
+    <main></main>
+    <button id="next">Next</button>
+    <button id="make">Make your own</button>
+    <form hidden novalidate>
+      <div class="box">
+        <span id="ico"></span><b id="step"></b>
+        <div id="dots"></div>
+        <fieldset>
+          <input
+            name="from"
+            placeholder="Your name"
+            required
+            maxlength="40"
+          /><input name="to" placeholder="Their name" required maxlength="40" />
+        </fieldset>
+        <fieldset>
+          <textarea
+            name="note"
+            placeholder="Your note"
+            maxlength="400"
+            rows="6"
+          ></textarea>
+        </fieldset>
+        <fieldset>
+          <input name="p1" placeholder="Promise 1" maxlength="80" /><input
+            name="p2"
+            placeholder="Promise 2"
+            maxlength="80"
+          /><input name="p3" placeholder="Promise 3" maxlength="80" />
+        </fieldset>
+        <fieldset>
+          <p>Photos are optional. Paste direct https image links.</p>
+          <input
+            name="a"
+            type="url"
+            pattern="https://.*"
+            placeholder="Photo link 1"
+          /><input
+            name="b"
+            type="url"
+            pattern="https://.*"
+            placeholder="Photo link 2"
+          />
+        </fieldset>
+        <fieldset>
+          <input id="out" readonly /><button type="button" id="copy">
+            Copy link
+          </button>
+        </fieldset>
+        <button type="submit" id="go">Next</button
+        ><button type="button" id="back">Back</button
+        ><button type="button" id="close">Close</button>
+      </div>
+    </form>
+    <script>
+      const q = new URLSearchParams(location.hash.slice(1));
+      const esc = (t) =>
+        t.replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+      const get = (k, d) => esc((q.get(k) || d).slice(0, 400));
+      const pic = (k) => {
+        const u = q.get(k) || "";
+        return u.startsWith("https://")
+          ? encodeURI(u).replace(/'/g, "%27")
+          : "";
+      };
+      const C = {
+        to: get("to", "you"),
+        from: get("from", "someone who cares"),
+        note: get("note", "I hope 2027 is kind to you."),
+        promises: [
+          get("p1", "I will listen"),
+          get("p2", "I will make time"),
+          get("p3", "I will cheer for you"),
+        ],
+        photos: [pic("a"), pic("b")].filter(Boolean),
+        end: ["Happy 2027.", "With love."],
+      };
+      const S = [
+        () =>
+          `<h1>Happy New Year,<em>${C.to}</em></h1><p>I made you something.</p>`,
+        () => `<p>Make a wish and let it fly</p><div class="lantern"></div>`,
+        () => `<h2>A note for you</h2><p>${C.note}</p><p>Yours, ${C.from}</p>`,
+        () => `<h2>Keep shining<em>all year</em></h2><div class="big">🚀</div>`,
+        () =>
+          `<h2>My promises<em>for 2027</em></h2>` +
+          C.promises
+            .map(
+              (p, i) =>
+                `<div class="card" style="animation-delay:${i * 0.7}s">${p}</div>`,
+            )
+            .join(""),
+        () => `<div class="big">🥂</div><h2>To us</h2>`,
+        () =>
+          `<h2>More of these<em>in 2027</em></h2><div class="photos">` +
+          C.photos
+            .map(
+              (u) =>
+                `<div class="pol"><div${u ? ` style="background-image:url('${u}')"` : ""}>${u ? "" : "📷"}</div>us</div>`,
+            )
+            .join("") +
+          `</div>`,
+        () =>
+          `<div class="dawn"></div><h2 style="position:relative">${C.end[0]}<em>${C.end[1]}</em></h2>`,
+      ];
+      if (!C.photos.length) S.splice(6, 1);
+      let n = 0;
+      const m = document.querySelector("main"),
+        b = document.querySelector("#next");
+      function show() {
+        m.innerHTML = S[n]();
+        m.style.animation = "none";
+        m.offsetWidth;
+        m.style.animation = "";
+        b.textContent = n == S.length - 1 ? "Play again" : "Next";
+        if (n == 3 || n == S.length - 1)
+          for (let i = 0; i < 4; i++) setTimeout(burst, i * 450);
+      }
+      const f = document.querySelector("form"),
+        $ = (i) => document.getElementById(i);
+      $("make").onclick = (e) => {
+        e.stopPropagation();
+        f.hidden = false;
+      };
+      f.onclick = (e) => e.stopPropagation();
+      $("close").onclick = () => leave(() => (f.hidden = true));
+      const F = [...f.querySelectorAll("fieldset")],
+        T = ["Names", "Your note", "Promises", "Photos", "Your link"];
+      let k = 0;
+      const box = f.querySelector(".box");
+      let busy = false;
+      ["💖", "✨", "🎈", "🎉", "🌸", "⭐", "🥂", "🎀"].forEach((e, i) => {
+        const d = document.createElement("span");
+        d.className = "deco";
+        d.textContent = e;
+        d.style.cssText = `left:${i % 2 ? 84 : 4}%;top:${5 + Math.floor(i / 2) * 25}%;animation-delay:-${i * 0.6}s`;
+        f.prepend(d);
+      });
+      function leave(then) {
+        if (busy) return;
+        busy = true;
+        box.classList.add("out");
+        setTimeout(() => {
+          then();
+          box.classList.remove("out");
+          busy = false;
+        }, 250);
+      }
+      function step(i) {
+        k = i;
+        $("ico").textContent = ["💌", "📝", "🤝", "📸", "🎁"][i];
+        $("dots").textContent = "●".repeat(i + 1) + "○".repeat(4 - i);
+        F.forEach((e, j) => (e.hidden = j != i));
+        $("step").textContent = T[i];
+        $("back").hidden = !i;
+        $("go").hidden = i == 4;
+        $("go").textContent = i == 3 ? "Create link" : "Next";
+        $("copy").textContent = "Copy link";
+      }
+      f.onsubmit = (e) => {
+        e.preventDefault();
+        if (k > 3) return;
+        for (const x of F[k].querySelectorAll("input,textarea")) {
+          if (x.required) x.value = x.value.trim();
+          if (!x.reportValidity()) return;
+        }
+        if (k == 3) {
+          const d = [...new FormData(f)].filter(([, v]) => v.trim());
+          $("out").value =
+            location.href.split("#")[0] + "#" + new URLSearchParams(d);
+        }
+        leave(() => step(k + 1));
+      };
+      $("back").onclick = () => leave(() => step(k - 1));
+      $("copy").onclick = async () => {
+        const o = $("out"),
+          btn = $("copy");
+        if (!location.protocol.startsWith("http")) {
+          btn.textContent = "Open the hosted page first";
+          return;
+        }
+        let ok = false;
+        try {
+          await navigator.clipboard.writeText(o.value);
+          ok = true;
+        } catch {
+          o.focus();
+          o.select();
+          o.setSelectionRange(0, o.value.length);
+          ok = document.execCommand("copy");
+        }
+        btn.textContent = ok ? "Copied" : "Press and hold the link to copy";
+      };
+      step(0);
+      onhashchange = () => location.reload();
+      b.onclick = () => {
+        n = (n + 1) % S.length;
+        show();
+      };
+      const c = document.querySelector("canvas"),
+        x = c.getContext("2d");
+      let W,
+        H,
+        P = [];
+      function size() {
+        W = c.width = innerWidth;
+        H = c.height = innerHeight;
+      }
+      size();
+      onresize = size;
+      const stars = Array.from({ length: 110 }, () => [
+        Math.random(),
+        Math.random(),
+        Math.random() * 6,
+      ]);
+      function burst() {
+        const a = W * (0.15 + Math.random() * 0.7),
+          y = H * (0.12 + Math.random() * 0.35),
+          h = Math.random() * 360;
+        for (let i = 0; i < 60; i++) {
+          const t = (i / 60) * 6.283,
+            s = 1 + Math.random() * 3;
+          P.push([a, y, Math.cos(t) * s, Math.sin(t) * s, 1, h]);
+        }
+      }
+      (function draw(t) {
+        x.clearRect(0, 0, W, H);
+        for (const [a, y, o] of stars) {
+          x.globalAlpha = 0.3 + 0.3 * Math.sin(t / 600 + o);
+          x.fillStyle = "#fff";
+          x.fillRect(a * W, y * H, 2, 2);
+        }
+        P = P.filter((p) => p[4] > 0);
+        for (const p of P) {
+          p[0] += p[2];
+          p[1] += p[3];
+          p[3] += 0.03;
+          p[4] -= 0.012;
+          x.globalAlpha = Math.max(p[4], 0);
+          x.fillStyle = `hsl(${p[5]} 90% 75%)`;
+          x.fillRect(p[0], p[1], 3, 3);
+        }
+        x.globalAlpha = 1;
+        requestAnimationFrame(draw);
+      })(0);
+      show();
+    </script>
+  </body>
+</html>
